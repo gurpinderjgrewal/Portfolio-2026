@@ -1,5 +1,7 @@
 # Portfolio 2026
 
+[![CI/CD](https://github.com/gurpinderjgrewal/Portfolio-2026/actions/workflows/ci-cd.yml/badge.svg)](https://github.com/gurpinderjgrewal/Portfolio-2026/actions/workflows/ci-cd.yml)
+
 Gurpinder Grewal's portfolio website. Built with Next.js, React, TypeScript and Three.js.
 
 ## Run it on a server
@@ -34,6 +36,22 @@ npm run typecheck   # TypeScript
 
 npx playwright install chromium   # once, to get the test browser
 npm run build && npm run test:e2e # opens the built site at desktop, tablet and phone sizes
+```
+
+## CI/CD
+
+GitHub Actions runs `.github/workflows/ci-cd.yml` on every pull request and every push to `main`:
+
+1. **Checks:** lint, TypeScript and unit tests.
+2. **Build:** builds the site, then runs the browser tests against it.
+3. **Release:** on `main` only, once everything passes, saves the built site as the "Latest build" release.
+
+It doesn't deploy to a server yet. To run the released build on a machine, download `portfolio.tar.gz` from the release, then:
+
+```bash
+mkdir portfolio && tar -xzf portfolio.tar.gz -C portfolio && cd portfolio
+npm ci --omit=dev
+npm start
 ```
 
 ## What is where
