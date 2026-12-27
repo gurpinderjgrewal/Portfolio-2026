@@ -81,3 +81,9 @@ test("the resume downloads as a PDF", async ({ page }) => {
   const file = await page.request.get("/gurpinder-grewal-resume.pdf");
   expect(file.headers()["content-type"]).toContain("application/pdf");
 });
+
+test("the page's own heading comes before the hidden error screen", async ({ page }) => {
+  await page.goto("/");
+  await expect(page.locator("h1").first()).toContainText("Gurpinder Grewal");
+  await expect(page.locator(".start-failed")).toHaveAttribute("data-nosnippet", /.*/);
+});

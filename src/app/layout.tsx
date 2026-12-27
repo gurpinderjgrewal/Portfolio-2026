@@ -21,10 +21,11 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         </noscript>
         <SvgGradients />
         <SiteStarted />
-        <div className="start-failed">
+        <div className="page">{children}</div>
+        {/* Hidden unless the site can't start. It comes last, and is marked, so search results don't quote it. */}
+        <div className="start-failed" data-nosnippet>
           <ErrorScreen {...CRASHED} />
         </div>
-        <div className="page">{children}</div>
       </body>
     </html>
   );
