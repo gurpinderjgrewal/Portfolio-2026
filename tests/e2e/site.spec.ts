@@ -71,3 +71,13 @@ test("keeps still for visitors who ask for less motion", async ({ page }) => {
   await expect(page.locator(".type")).toHaveText("My Portfolio");
   await expect(page.locator(".caret")).toHaveCount(0);
 });
+
+test("the resume downloads as a PDF", async ({ page }) => {
+  await page.goto("/");
+  await loaded(page);
+  const download = page.waitForEvent("download");
+  await page.getByRole("link", { name: "Download my resume" }).first().click();
+  expect((await download).suggestedFilename()).toBe("gurpinder-grewal-resume.pdf");
+  const file = await page.request.get("/gurpinder-grewal-resume.pdf");
+  expect(file.headers()["content-type"]).toContain("application/pdf");
+});

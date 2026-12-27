@@ -33,6 +33,9 @@ export function Hero() {
         <a className="btn o" href="#contact">
           Get in touch
         </a>
+        <a className="btn o" href={profile.resume} download>
+          Download my resume
+        </a>
       </div>
     </header>
   );

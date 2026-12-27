@@ -25,7 +25,7 @@ npm install
 npm run dev     # updates in the browser as you edit
 ```
 
-To change the words on the site, edit `src/content/portfolio.ts`.
+To change the words on the site, edit `src/content/portfolio.ts`. To update the resume, replace `public/gurpinder-grewal-resume.pdf`.
 
 ## Test it
 

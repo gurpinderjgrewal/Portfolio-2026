@@ -23,6 +23,8 @@ export const profile = {
   email: "gurpindergrewal@cmail.carleton.ca",
   linkedin: "https://linkedin.com/in/gurpinder-grewal",
   github: "https://github.com/gurpinderjgrewal",
+  /** File in the `public` folder. Replace that file to update the resume. */
+  resume: "/gurpinder-grewal-resume.pdf",
   intro:
     "AI and backend engineer. I build AI systems that hold up in production, and I graduate from Carleton University in April 2027.",
 };

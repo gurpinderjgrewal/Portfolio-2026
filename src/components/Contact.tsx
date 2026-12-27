@@ -23,6 +23,9 @@ export function Contact() {
         <a href={profile.github} target="_blank" rel="noopener">
           {withoutProtocol(profile.github)}
         </a>
+        <a href={profile.resume} download>
+          Download my resume
+        </a>
       </div>
       <div>
         <h3>Education</h3>

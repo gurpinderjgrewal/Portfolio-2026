@@ -37,7 +37,7 @@ describe("page sections", () => {
   it("links to the right contact addresses", () => {
     render(<Contact />);
     const links = screen.getAllByRole("link").map((link) => link.getAttribute("href"));
-    expect(links).toEqual([`mailto:${profile.email}`, profile.linkedin, profile.github]);
+    expect(links).toEqual([`mailto:${profile.email}`, profile.linkedin, profile.github, profile.resume]);
   });
 });
 
