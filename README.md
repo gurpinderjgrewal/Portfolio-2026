@@ -2,6 +2,8 @@
 
 [![CI/CD](https://github.com/gurpinderjgrewal/Portfolio-2026/actions/workflows/ci-cd.yml/badge.svg)](https://github.com/gurpinderjgrewal/Portfolio-2026/actions/workflows/ci-cd.yml)
 
+**Live site: [gurpinder-grewal.netlify.app](https://gurpinder-grewal.netlify.app)**
+
 Gurpinder Grewal's portfolio website. Built with Next.js, React, TypeScript and Three.js.
 
 ## Run it on a server
