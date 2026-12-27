@@ -44,15 +44,23 @@ GitHub Actions runs `.github/workflows/ci-cd.yml` on every pull request and ever
 
 1. **Checks:** lint, TypeScript and unit tests.
 2. **Build:** builds the site, then runs the browser tests against it.
-3. **Release:** on `main` only, once everything passes, saves the built site as the "Latest build" release.
+3. **Deploy:** on `main` only, once everything passes, puts the site live on Netlify.
 
-It doesn't deploy to a server yet. To run the released build on a machine, download `portfolio.tar.gz` from the release, then:
+### Connect Netlify (once)
 
-```bash
-mkdir portfolio && tar -xzf portfolio.tar.gz -C portfolio && cd portfolio
-npm ci --omit=dev
-npm start
-```
+1. Create an empty Netlify project. This opens Netlify to sign in, then prints a **Project ID**:
+
+   ```bash
+   npx netlify-cli sites:create
+   ```
+
+2. Create a [personal access token](https://app.netlify.com/user/applications#personal-access-tokens) in Netlify.
+3. In this repository's [Actions secrets](https://github.com/gurpinderjgrewal/Portfolio-2026/settings/secrets/actions), add:
+   - `NETLIFY_SITE_ID`: the Project ID
+   - `NETLIFY_AUTH_TOKEN`: the token
+4. Open the [CI/CD workflow](https://github.com/gurpinderjgrewal/Portfolio-2026/actions/workflows/ci-cd.yml) and choose **Run workflow**.
+
+Don't also link the repository inside Netlify, or every push will deploy twice. Until the secrets are added, the deploy step is skipped with a warning.
 
 ## What is where
 

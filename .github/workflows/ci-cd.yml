@@ -49,33 +49,35 @@ jobs:
         run: npm run test:e2e
         env:
           PW_CHANNEL: chrome # already installed on GitHub's machines
-      - name: Pack the built site
-        run: tar --exclude=.next/cache -czf portfolio.tar.gz .next package.json package-lock.json next.config.ts .nvmrc
-      - uses: actions/upload-artifact@v7
-        with:
-          name: portfolio
-          path: portfolio.tar.gz
-          retention-days: 14
-          if-no-files-found: error
 
-  # Delivery: main only, and only when every check above has passed.
-  release:
-    name: Release the built site
+  # Runs on main only, and only when every check above has passed.
+  deploy:
+    name: Deploy to Netlify
     if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
     needs: [checks, build]
     runs-on: ubuntu-latest
-    timeout-minutes: 5
-    permissions:
-      contents: write
+    timeout-minutes: 15
+    env:
+      NETLIFY_AUTH_TOKEN: ${{ secrets.NETLIFY_AUTH_TOKEN }}
+      NETLIFY_SITE_ID: ${{ secrets.NETLIFY_SITE_ID }}
     steps:
-      - uses: actions/download-artifact@v8
-        with:
-          name: portfolio
-      - name: Replace the "latest" release
-        env:
-          GH_TOKEN: ${{ github.token }}
-          GH_REPO: ${{ github.repository }}
+      - name: Look for the Netlify secrets
+        id: netlify
         run: |
-          gh release delete latest --yes --cleanup-tag || true
-          gh release create latest portfolio.tar.gz --target "$GITHUB_SHA" --title "Latest build" \
-            --notes "Built from ${GITHUB_SHA}. All checks passed. The README says how to run it."
+          if [ -n "$NETLIFY_AUTH_TOKEN" ] && [ -n "$NETLIFY_SITE_ID" ]; then
+            echo "ready=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "::warning::Not deployed. Add the NETLIFY_AUTH_TOKEN and NETLIFY_SITE_ID secrets. The README has the steps."
+          fi
+      - uses: actions/checkout@v7
+        if: steps.netlify.outputs.ready
+      - uses: actions/setup-node@v7
+        if: steps.netlify.outputs.ready
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+        if: steps.netlify.outputs.ready
+      - name: Build and deploy
+        if: steps.netlify.outputs.ready
+        run: npx --yes netlify-cli@27 deploy --prod --message "GitHub ${GITHUB_SHA::7}"
