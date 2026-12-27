@@ -67,7 +67,7 @@ jobs:
           if [ -n "$NETLIFY_AUTH_TOKEN" ]; then
             echo "ready=true" >> "$GITHUB_OUTPUT"
           else
-            echo "::warning::Not deployed. Add the NETLIFY_AUTH_TOKEN secret. The README has the steps."
+            echo "::warning::Not deployed. Add the NETLIFY_AUTH_TOKEN secret."
           fi
       - uses: actions/checkout@v7
         if: steps.netlify.outputs.ready
