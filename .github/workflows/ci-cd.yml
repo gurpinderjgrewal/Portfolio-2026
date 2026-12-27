@@ -59,15 +59,15 @@ jobs:
     timeout-minutes: 15
     env:
       NETLIFY_AUTH_TOKEN: ${{ secrets.NETLIFY_AUTH_TOKEN }}
-      NETLIFY_SITE_ID: ${{ secrets.NETLIFY_SITE_ID }}
+      NETLIFY_SITE_ID: 9f35049e-9cb7-46c5-a902-90988ea91ba9 # the gurpinder-grewal project, not a secret
     steps:
-      - name: Look for the Netlify secrets
+      - name: Look for the Netlify token
         id: netlify
         run: |
-          if [ -n "$NETLIFY_AUTH_TOKEN" ] && [ -n "$NETLIFY_SITE_ID" ]; then
+          if [ -n "$NETLIFY_AUTH_TOKEN" ]; then
             echo "ready=true" >> "$GITHUB_OUTPUT"
           else
-            echo "::warning::Not deployed. Add the NETLIFY_AUTH_TOKEN and NETLIFY_SITE_ID secrets. The README has the steps."
+            echo "::warning::Not deployed. Add the NETLIFY_AUTH_TOKEN secret. The README has the steps."
           fi
       - uses: actions/checkout@v7
         if: steps.netlify.outputs.ready

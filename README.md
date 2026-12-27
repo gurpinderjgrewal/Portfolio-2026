@@ -48,19 +48,13 @@ GitHub Actions runs `.github/workflows/ci-cd.yml` on every pull request and ever
 
 ### Connect Netlify (once)
 
-1. Create an empty Netlify project. This opens Netlify to sign in, then prints a **Project ID**:
+The site deploys to the [gurpinder-grewal](https://app.netlify.com/projects/gurpinder-grewal) project. The pipeline only needs permission to use it:
 
-   ```bash
-   npx netlify-cli sites:create
-   ```
+1. Create a [personal access token](https://app.netlify.com/user/applications#personal-access-tokens) in Netlify.
+2. In this repository's [Actions secrets](https://github.com/gurpinderjgrewal/Portfolio-2026/settings/secrets/actions), add it as `NETLIFY_AUTH_TOKEN`.
+3. Open the [CI/CD workflow](https://github.com/gurpinderjgrewal/Portfolio-2026/actions/workflows/ci-cd.yml) and choose **Run workflow**.
 
-2. Create a [personal access token](https://app.netlify.com/user/applications#personal-access-tokens) in Netlify.
-3. In this repository's [Actions secrets](https://github.com/gurpinderjgrewal/Portfolio-2026/settings/secrets/actions), add:
-   - `NETLIFY_SITE_ID`: the Project ID
-   - `NETLIFY_AUTH_TOKEN`: the token
-4. Open the [CI/CD workflow](https://github.com/gurpinderjgrewal/Portfolio-2026/actions/workflows/ci-cd.yml) and choose **Run workflow**.
-
-Don't also link the repository inside Netlify, or every push will deploy twice. Until the secrets are added, the deploy step is skipped with a warning.
+Don't also link the repository inside Netlify, or every push will deploy twice. Until the token is added, the deploy step is skipped with a warning.
 
 ## What is where
 
