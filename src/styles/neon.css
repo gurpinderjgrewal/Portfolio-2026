@@ -1,0 +1,86 @@
+.neon,
+.neon b,
+.neon i {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.neon b,
+.neon i {
+  border-radius: 22px;
+  background: var(--n);
+  padding: var(--w);
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box exclude,
+    linear-gradient(#000 0 0);
+  mask:
+    linear-gradient(#000 0 0) content-box exclude,
+    linear-gradient(#000 0 0);
+}
+.neon .far {
+  filter: blur(34px);
+  opacity: 0.375;
+}
+.neon .near {
+  filter: blur(10px);
+  opacity: 0.5;
+}
+.neon .far b {
+  padding: calc(var(--w) * 2.4);
+}
+.neon .hot {
+  inset: calc(var(--w) * 0.34);
+  padding: calc(var(--w) * 0.3);
+  border-radius: 18px;
+  background: #fff;
+  opacity: 0.41;
+}
+.neon {
+  animation:
+    on 1.1s linear,
+    flick 7s linear 1.1s infinite;
+}
+.end .neon {
+  animation-delay: 0s, 3.4s;
+}
+@keyframes on {
+  0%,
+  12%,
+  30% {
+    opacity: 0.15;
+  }
+  8%,
+  22% {
+    opacity: 0.8;
+  }
+  26% {
+    opacity: 0.4;
+  }
+  45%,
+  100% {
+    opacity: 1;
+  }
+} /* a small dip now and then, like a real neon tube */
+@keyframes flick {
+  0%,
+  38%,
+  41.5%,
+  72%,
+  74%,
+  77%,
+  100% {
+    opacity: 1;
+  }
+  39.5% {
+    opacity: 0.74;
+  }
+  40.3% {
+    opacity: 0.92;
+  }
+  73% {
+    opacity: 0.82;
+  }
+  76% {
+    opacity: 0.68;
+  }
+}

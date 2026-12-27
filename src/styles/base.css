@@ -1,0 +1,120 @@
+:root {
+  color-scheme: dark;
+  --bg: #080410;
+  --ink: #f3effb;
+  --dim: #b9b0cc;
+  --line: #352b4b;
+  --lav: linear-gradient(90deg, #a585f8, #d3a6ec);
+  --lime: linear-gradient(90deg, #b9ff8f, #efe59c);
+  --sky: linear-gradient(90deg, #8fb5fb, #c9efff);
+  --sun: linear-gradient(90deg, #fde29b, #f7bd86);
+  --pink: linear-gradient(90deg, #f7ad97, #f08be4);
+}
+* {
+  box-sizing: border-box;
+  min-width: 0;
+}
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 76px;
+}
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font:
+    17px/1.6 "Space Grotesk",
+    system-ui,
+    sans-serif;
+  overflow-x: clip;
+}
+h1,
+h2,
+h3,
+.mono {
+  font-family: "Space Mono", ui-monospace, monospace;
+  font-weight: 700;
+  margin: 0;
+  line-height: 1.15;
+}
+.g {
+  background: var(--g);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  width: fit-content;
+  max-width: 100%;
+  padding-bottom: 0.08em;
+}
+a {
+  color: inherit;
+}
+:focus-visible {
+  outline: 3px solid #c9efff;
+  outline-offset: 3px;
+}
+.wrap {
+  max-width: 1240px;
+  margin: auto;
+  padding: 0 max(4vw, 16px);
+}
+.frame {
+  position: relative;
+  --w: clamp(9px, 1vw, 14px);
+}
+.parallax {
+  will-change: transform;
+}
+.btns {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.btn {
+  display: inline-flex;
+  align-items: center;
+  min-height: 50px;
+  padding: 0 22px;
+  font-weight: 700;
+  text-decoration: none;
+  background: var(--lime);
+  color: #0c0716;
+  border: 3px solid transparent;
+}
+.btn.o {
+  background:
+    linear-gradient(var(--bg), var(--bg)) padding-box,
+    var(--sky) border-box;
+  color: var(--ink);
+}
+.btn:hover {
+  transform: translateY(-3px);
+}
+.sp {
+  position: absolute;
+  pointer-events: none;
+  transition: transform 0.5s ease-out;
+}
+.sp svg {
+  display: block;
+  width: 100%;
+  overflow: visible;
+  animation: tw 4s ease-in-out infinite;
+}
+@keyframes tw {
+  50% {
+    transform: scale(0.8) rotate(8deg);
+  }
+}
+section {
+  padding: clamp(56px, 8vw, 110px) 0 0;
+  position: relative;
+}
+h2 {
+  font-size: clamp(32px, 5vw, 52px);
+  letter-spacing: -0.02em;
+  margin-bottom: clamp(22px, 3vw, 40px);
+}
+#site {
+  position: relative;
+}

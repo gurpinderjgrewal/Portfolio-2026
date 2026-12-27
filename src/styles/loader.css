@@ -1,0 +1,38 @@
+#load {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  background: var(--bg);
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 22px;
+  transition:
+    opacity 0.4s,
+    visibility 0.4s;
+}
+#load .rb {
+  width: clamp(170px, 42vmin, 250px);
+}
+#load .rb::after {
+  counter-reset: p var(--p);
+  content: "Loading " counter(p) "%";
+  display: block;
+  margin-top: 22px;
+  text-align: center;
+  font:
+    700 19px/1.2 "Space Mono",
+    ui-monospace,
+    monospace;
+}
+#load.done {
+  opacity: 0;
+  visibility: hidden;
+}
+:root:not(.did-not-start) body:has(#load:not(.done)) {
+  overflow: hidden;
+}
+body:has(#load:not(.done)) .neon,
+body:has(#load:not(.done)) .neon * {
+  animation-play-state: paused;
+}

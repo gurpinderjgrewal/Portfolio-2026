@@ -1,0 +1,57 @@
+/* the robot, drawn twice: a grey copy, and a colour copy uncovered from the feet up by --p (0 to 100) */
+@property --p {
+  syntax: "<integer>";
+  inherits: true;
+  initial-value: 0;
+}
+.rb {
+  position: relative;
+  --p: 0;
+  transition: --p 0.9s ease-out;
+}
+.rb svg {
+  display: block;
+  width: 100%;
+}
+.rb svg + svg {
+  position: absolute;
+  inset: 0;
+}
+.robot-grey {
+  --s: #7d709c;
+  --c1: #130c20;
+  --c2: #0e0818;
+  --c3: #1f1632;
+  --c4: #1f1632;
+  --c5: #2a2040;
+  --c6: #1f1632;
+  --c7: #b9b0cc;
+}
+.robot-colour {
+  --s: #0c0716;
+  --c1: url(#sky);
+  --c2: url(#lav);
+  --c3: url(#star);
+  --c4: #9fe08a;
+  --c5: url(#lime);
+  --c6: url(#pink);
+  --c7: #fff;
+}
+.rb .robot-colour {
+  clip-path: inset(calc(100% - var(--p) * 1%) 0 0);
+}
+.lids {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: lids 2.4s infinite;
+}
+@keyframes lids {
+  0%,
+  90%,
+  100% {
+    transform: none;
+  }
+  95% {
+    transform: scaleY(0.1);
+  }
+}

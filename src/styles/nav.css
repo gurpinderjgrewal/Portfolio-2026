@@ -1,0 +1,120 @@
+nav {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  background: #080410e8;
+  margin-bottom: 14px;
+  display: flex;
+  align-items: center;
+  gap: 6px 26px;
+  padding: 10px max(4vw, 16px);
+  font-weight: 500;
+}
+nav b {
+  margin-right: auto;
+  white-space: nowrap;
+}
+nav a {
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+}
+nav a:hover {
+  text-decoration: underline;
+  text-decoration-color: #b9ff8f;
+  text-decoration-thickness: 3px;
+  text-underline-offset: 6px;
+}
+.menu {
+  display: none;
+}
+.links {
+  display: flex;
+  gap: 6px 26px;
+}
+.links svg {
+  display: none;
+}
+@media (max-width: 640px) {
+  nav {
+    padding-block: 8px;
+  }
+  nav b {
+    font-size: 18px;
+  }
+  .menu {
+    display: grid;
+    place-items: center;
+    width: 48px;
+    height: 48px;
+    margin-right: -10px;
+    background: none;
+    border: 0;
+    color: inherit;
+    cursor: pointer;
+  }
+  .menu svg {
+    width: 30px;
+    height: 30px;
+  }
+  .menu .dots {
+    transition: opacity 0.2s;
+  }
+  .open .menu .dots,
+  .open .menu .m2 {
+    opacity: 0;
+  }
+  .menu .m1,
+  .menu .m2,
+  .menu .m3 {
+    transition:
+      transform 0.28s,
+      opacity 0.2s;
+    transform-box: fill-box;
+    transform-origin: center;
+  }
+  .open .menu .m1 {
+    transform: translate(-4px, 8px) rotate(45deg);
+  }
+  .open .menu .m3 {
+    transform: translate(-4px, -8px) rotate(-45deg);
+  }
+  .links {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    flex-direction: column;
+    gap: 0;
+    padding: 6px max(4vw, 16px) 18px;
+    background: #0d0718;
+    border-bottom: 3px solid #a585f8;
+    visibility: hidden;
+    opacity: 0;
+    transform: translateY(-10px);
+    transition:
+      opacity 0.25s,
+      transform 0.25s,
+      visibility 0.25s;
+  }
+  .open .links {
+    visibility: visible;
+    opacity: 1;
+    transform: none;
+  }
+  .links a {
+    gap: 14px;
+    min-height: 54px;
+    font-size: 20px;
+    border-bottom: 1px solid var(--line);
+  }
+  .links a:last-child {
+    border: 0;
+  }
+  .links svg {
+    display: block;
+    width: 20px;
+    flex: none;
+  }
+}

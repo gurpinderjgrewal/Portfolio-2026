@@ -1,0 +1,32 @@
+.sk {
+  display: grid;
+  grid-template-columns: 210px 1fr;
+  gap: 18px 30px;
+  align-items: baseline;
+}
+.sk h3 {
+  font-size: 18px;
+}
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.tags span {
+  border: 3px solid transparent;
+  border-radius: 99px;
+  padding: 5px 16px;
+  font-weight: 500;
+  background:
+    linear-gradient(var(--bg), var(--bg)) padding-box,
+    var(--g) border-box;
+}
+@media (max-width: 720px) {
+  .sk {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+  .sk .tags {
+    margin-bottom: 16px;
+  }
+}
